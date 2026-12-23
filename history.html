@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session History — Pomodoro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="work">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Pomodoro Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Pomodoro</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Timer</a>
+        <a href="history.html" class="nav-link active" aria-current="page">
+          History
+          <span class="nav-count" id="navHistoryCount" aria-label="completed sessions">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container history-container">
+    <div class="history-header">
+      <div>
+        <h1 class="history-title">Session History</h1>
+        <p class="history-summary" id="historySummary">0 sessions · 0 min focused</p>
+      </div>
+      <div class="history-actions" id="historyActions" hidden>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">Clear history</button>
+        <div class="confirm-group" id="confirmClearGroup" hidden>
+          <span class="confirm-label">Clear all?</span>
+          <button type="button" class="btn btn-danger btn-sm" id="confirmClearBtn">Yes, clear</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelClearBtn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="history-card" aria-label="Completed sessions list">
+      <ul class="history-list" id="historyList"></ul>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title">No completed sessions yet</p>
+        <p class="empty-copy">
+          Start a 25-minute focus session and give it a title. Once it finishes, it will be saved here.
+        </p>
+        <a href="index.html" class="btn btn-primary">Go to Timer</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
